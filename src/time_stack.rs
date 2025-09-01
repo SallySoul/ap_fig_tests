@@ -6,7 +6,7 @@ use svg::node::element::path::Data;
 
 pub struct TimeStack {
     perspective_transform: TransformMatrix,
-    grids: Vec<Grid>,
+    pub grids: Vec<Grid>,
     offset: f32,
     cell_size: usize,
     width: usize,
@@ -38,13 +38,15 @@ impl TimeStack {
         }
     }
 
-    pub fn create_svg_document<F: AsRef<std::path::Path>>(&self, output: &F) {
+    pub fn create_svg_document<F: AsRef<std::path::Path>>(&self, output: &F, opacities: &[f32]) {
         // Create time stack group
         let mut time_stack_group = Group::new();
 
+        assert_eq!(self.grids.len(), opacities.len());
+
         // For each Grid
         let mut t = 0.0;
-        for grid in &self.grids {
+        for (grid, opacity) in self.grids.iter().zip(opacities.iter()) {
             let skew_transform = self
                 .perspective_transform
                 .translate(0.0, t * self.cell_size as f32 * self.ir_factor);
@@ -53,7 +55,7 @@ impl TimeStack {
             let skew_grid_group = Group::new()
                 .add(grid_group)
                 .set("transform", skew_transform.property_string())
-                .set("opacity", 0.5);
+                .set("opacity", *opacity);
 
             time_stack_group = time_stack_group.add(skew_grid_group);
         }

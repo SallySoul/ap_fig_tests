@@ -98,17 +98,22 @@ impl Grid {
             line_group = line_group.add(path);
         }
 
-        // TODO: color cells
-        /*
-        let rect = svg::node::element::Rectangle::new()
-            .set("stroke", "red")
-            .set("fill", "blue")
-            .set("stroke-width", 0.5)
-            .set("x", offset)
-            .set("y", offset)
-            .set("width", cell_unit)
-            .set("height", cell_unit);
-        */
+        for y in 0..self.height {
+            for x in 0..self.width {
+                let cell = self.cells[y * self.width + x];
+                if cell == CellType::Outside {
+                    let rect = svg::node::element::Rectangle::new()
+                        .set("stroke", "black")
+                        .set("fill", "grey")
+                        .set("stroke-width", 0.5)
+                        .set("x", x * cell_size)
+                        .set("y", y * cell_size)
+                        .set("width", cell_size)
+                        .set("height", cell_size);
+                    line_group = line_group.add(rect);
+                }
+            }
+        }
 
         line_group
     }
