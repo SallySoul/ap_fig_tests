@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SVG Slideshow</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin: 2em;
+    }
+    img {
+      width: 80%;
+      max-width: 800px;
+      border: 1px solid #ccc;
+      margin-bottom: 1em;
+    }
+    button {
+      padding: 0.5em 1em;
+      margin: 0.5em;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AP Algorithm 1D</h1>
+  <img id="slideshow" src="frame_01.svg" alt="Frame">
+
+  <div>
+    <button id="prev">⟨ Previous</button>
+    <button id="next">Next ⟩</button>
+  </div>
+
+  <script>
+    // Configure how many frames you have
+    const totalFrames = 3;  // change this to your number of SVGs
+    let currentFrame = 1;
+
+    const img = document.getElementById('slideshow');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    function updateFrame() {
+      const filename = `frame_${String(currentFrame).padStart(2, '0')}.svg`;
+      img.src = filename;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentFrame = (currentFrame - 1 <= 0) ? totalFrames : currentFrame - 1;
+      updateFrame();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentFrame = (currentFrame % totalFrames) + 1;
+      updateFrame();
+    });
+  </script>
+
+</body>
+</html>
+

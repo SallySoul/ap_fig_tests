@@ -268,8 +268,9 @@ pub fn fig_solver_to_svg<P: AsRef<std::path::Path>>(output: &P, solver: &FigSolv
     let document = Document::new()
         .set(
             "viewBox",
-            (-15, -15, line_h + 15.0, line_w + 2.0 * 15.0 + legend_w),
+            (-15, -15, line_w + 2.0 * 15.0 + legend_w, line_h + 2.0 * 15.0 ),
         )
+        .set("preserveAspectRatio", "xMidYMid meet")
         .add(grid_cells_node)
         .add(line_group)
         .add(cursor_group)
