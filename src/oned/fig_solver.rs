@@ -34,17 +34,17 @@ pub enum BoundaryOracleResult {
 }
 
 pub struct FigSolver {
-    cells: Vec<Vec<CellType>>,
+    pub cells: Vec<Vec<CellType>>,
 
     // Up to logT, last one is always general cursor from IC
-    cursors: Vec<Cursor>,
+    pub cursors: Vec<Cursor>,
 }
 
 impl FigSolver {
     pub fn new(width: usize, steps: usize) -> Self {
         let mut cells = vec![vec![CellType::Blank; width]; steps];
         let cursors = vec![Cursor::init(); 2];
-        cells[0][1] = CellType::Outside;
+        cells[0][0] = CellType::Outside;
         for i in 1..width {
             cells[0][i] = CellType::IC;
         }
@@ -83,6 +83,7 @@ impl FigSolver {
             BoundaryOracleResult::Boundary => {
                 // We're done!
                 self.cells[next_time][next_cell] = CellType::Direct(BoundaryType::Boundary);
+                self.cells[next_time][next_cell - 1] = CellType::Outside;
                 self.trigger();
             }
         }
