@@ -72,6 +72,9 @@ pub fn cell_node(x: f32, y: f32, cell: CellType, border: bool) -> impl Into<Box<
         CellType::IC => {
             cell_rect = cell_rect.set("fill", "green");
         }
+        CellType::Dependency => {
+            cell_rect = cell_rect.set("fill", "fuchsia");
+        }
         CellType::Direct(bt) => match bt {
             BoundaryType::None => {
                 cell_rect = cell_rect.set("fill", "red");
@@ -105,6 +108,7 @@ pub fn create_legend_group() -> (impl Into<Box<dyn Node>>, (f32, f32)) {
         ("Blank", CellType::Blank),
         ("Outside", CellType::Outside),
         ("Initial Value", CellType::IC),
+        ("Dependency", CellType::Dependency),
         ("Direct Solved", CellType::Direct(BoundaryType::None)),
         (
             "Direct Solved (Boundary)",
@@ -121,7 +125,7 @@ pub fn create_legend_group() -> (impl Into<Box<dyn Node>>, (f32, f32)) {
     let mut legend_group = Group::new();
 
     let lwidth = 215.0;
-    let lheight = 230.0;
+    let lheight = 255.0;
 
     // Create bounding box
     let bounding_rect = Rectangle::new()

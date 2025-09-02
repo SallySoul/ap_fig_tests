@@ -29,31 +29,51 @@
 
   <div>
     <button id="prev">⟨ Previous</button>
+    <p id="frame_label"> Frame 1 / 140 </p>
     <button id="next">Next ⟩</button>
   </div>
 
   <script>
     // Configure how many frames you have
-    const totalFrames = 3;  // change this to your number of SVGs
+    const totalFrames = 140;  // change this to your number of SVGs
     let currentFrame = 1;
 
     const img = document.getElementById('slideshow');
+    const frame_label = document.getElementById('frame_label')
     const prevBtn = document.getElementById('prev');
     const nextBtn = document.getElementById('next');
 
     function updateFrame() {
-      const filename = `frame_${String(currentFrame).padStart(2, '0')}.svg`;
+      const filename = `frame_${String(currentFrame).padStart(4, '0')}.svg`;
       img.src = filename;
+      frame_label.innerHTML = `Frame ${String(currentFrame)} / ${String(totalFrames)}`;
     }
 
-    prevBtn.addEventListener('click', () => {
+    function nextFrame() {
+      currentFrame = (currentFrame % totalFrames) + 1;
+      updateFrame();
+    }
+
+    function prevFrame() {
       currentFrame = (currentFrame - 1 <= 0) ? totalFrames : currentFrame - 1;
       updateFrame();
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "ArrowLeft") {
+        prevFrame();
+      }
+      if (event.key === "ArrowRight") {
+        nextFrame();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevFrame();
     });
 
     nextBtn.addEventListener('click', () => {
-      currentFrame = (currentFrame % totalFrames) + 1;
-      updateFrame();
+      nextFrame();
     });
   </script>
 
